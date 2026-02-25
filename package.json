@@ -40,26 +40,24 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@emotion/cache": "^11.14.0",
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@mui/icons-material": "^7.3.2",
-    "@mui/material": "^7.3.2",
-    "@mui/styled-engine": "^7.3.2",
-    "@mui/system": "^7.3.2",
-    "axios": "^1.12.2",
-    "formik": "^2.4.6",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1",
-    "recoil": "^0.7.7"
+    "@yudiel/react-qr-scanner": "^2.5.1",
+    "axios": "^1.6.8",
+    "dayjs": "^1.11.10",
+    "react-number-format": "^5.4.4"
   },
   "peerDependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@mui/material": "^7.3.2",
-    "formik": "^2.4.6",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1"
+    "@emotion/react": "^11.11.1",
+    "@emotion/styled": "^11.11.0",
+    "@mui/icons-material": "^5.15.0",
+    "@mui/material": "^5.15.0",
+    "@mui/system": "^5.15.0",
+    "@mui/utils": "^5.15.0",
+    "@mui/x-date-pickers": "^7.1.0",
+    "formik": "^2.4.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "recoil": "^0.7.7",
+    "yup": "^1.4.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.33.0",
@@ -72,6 +70,7 @@
     "globals": "^16.3.0",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.39.1",
-    "vite": "^7.1.2"
+    "vite": "^7.1.2",
+    "vite-plugin-dts": "^4.5.4"
   }
 }
