@@ -11,12 +11,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { object } from "yup";
 import { GForm } from "./genforms/components/auxiliar-components/control-item.auxiliar";
 import { FormContainer } from "./genforms/components/auxiliar-components/form-container.auxiliar";
-import { GridContainer } from "./genforms/components/auxiliar-components/grid-container.auxiliar";
 import { initializeForm } from "./genforms/functions/init.controls";
 import { submitValues } from "./genforms/functions/service.form";
 import { normalize } from "./genforms/functions/utils";
 import { defaultValueMap } from "./genforms/functions/validation.controls";
-import useModalState from "./genforms/hooks/use-form-manager";
+import { GridContainer } from "./genforms/components/auxiliar-components/grid-container.auxiliar";
+import { IGForm } from "./genforms/types/forms.types";
 
 const GenericForm = (props: IGForm) => {
   const {
@@ -53,6 +53,11 @@ const GenericForm = (props: IGForm) => {
     prevDisabledFunction,
     submitDisabledFunction,
     setExternalErrors,
+    notificationProvider,
+    specificGetItems,
+    Loading,
+    visible,
+    setVisible,
   } = props;
   const formReference = useRef<any>(null);
   const notificar = notificationProvider?.();
@@ -60,7 +65,7 @@ const GenericForm = (props: IGForm) => {
   const [validationSchema, setValidationSchema] = useState(null);
   const [dataSource, setDataSource] = useState<any>({});
   const [editMode, setEditMode] = useState<any>(false);
-  const { modalActions } = useModalState();
+
   const submit = useCallback(
     (values: any, event: any) => {
       const cleanValues = controls.reduce((acc: any, control) => {
@@ -96,6 +101,7 @@ const GenericForm = (props: IGForm) => {
       idForEdit,
       connectionMode,
       getByIdFunction,
+      specificGetItems,
     ).then(({ initialFormData, validationSchema, dataSource, editMode }) => {
       setInitialFormData(initialFormData);
       setValidationSchema(validationSchema);
@@ -104,7 +110,7 @@ const GenericForm = (props: IGForm) => {
     });
   }, [idForEdit]);
   const handleClose = () => {
-    modalActions.close;
+    setVisible?.(false);
     setIdFunction?.(null);
   };
   const customDescription = showSpecificDescription
@@ -120,6 +126,8 @@ const GenericForm = (props: IGForm) => {
       modalType={modalType}
       name={name}
       setIdFunction={setIdFunction}
+      visible={visible}
+      setVisible={setVisible}
     >
       {customTitle && <DialogTitle>{customTitle}</DialogTitle>}
       {customDescription && (
@@ -177,7 +185,7 @@ const GenericForm = (props: IGForm) => {
                 );
                 if (response !== false) {
                   if (event?.target?.id === "acceptButton") {
-                    modalActions.close();
+                    setVisible?.(false);
                     modalType && setIdFunction?.(null);
                     !modalType && setEditMode(true);
                   }
@@ -220,7 +228,7 @@ const GenericForm = (props: IGForm) => {
                   {modalType && (
                     <Button
                       onClick={() => {
-                        modalActions.close();
+                        setVisible?.(false);
                         setIdFunction?.(null);
                       }}
                       color="primary"
@@ -247,8 +255,6 @@ const GenericForm = (props: IGForm) => {
                       disabled={
                         applyDisabledFunction?.(values) ||
                         submitDisabledFunction?.(values)
-                        // ||
-                        // !isValid
                       }
                       color={"primary"}
                       variant="contained"
@@ -262,7 +268,6 @@ const GenericForm = (props: IGForm) => {
                     disabled={
                       acceptDisabledFunction?.(values) ||
                       submitDisabledFunction?.(values)
-                      // !isValid
                     }
                     color={"primary"}
                     variant="contained"

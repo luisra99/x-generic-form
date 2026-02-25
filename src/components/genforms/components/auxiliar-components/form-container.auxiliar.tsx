@@ -1,20 +1,21 @@
 import { Dialog } from "@mui/material";
-import useModalState from "../../hooks/use-form-manager";
+// import useModalState from "../../hooks/use-form-manager";
 
 export const FormContainer = ({
   modalType,
   name,
   setIdFunction,
   children,
+  visible,
+  setVisible,
 }: any) => {
-  const { modalState, modalActions } = useModalState();
   return modalType ? (
     <Dialog
       fullWidth={modalType === "fullWith"}
       maxWidth={modalType === "fullWith" ? false : modalType}
-      open={modalState === name}
+      open={visible}
       onClose={() => {
-        modalActions.close();
+        setVisible?.(false);
         setIdFunction?.(null);
       }}
       scroll={"paper"}

@@ -14,7 +14,6 @@ import { useCallback, useEffect, useState } from "react";
 
 import CheckIcon from "@mui/icons-material/Check";
 import { useFormikContext } from "formik";
-import useFormDataSource from "../../hooks/use-form-data-source";
 
 export const BasicSelectFields = ({
   id,
@@ -40,8 +39,7 @@ export const BasicSelectFields = ({
   showDelete,
   persist,
 }: any) => {
-  const [dataSource] = useFormDataSource();
-  const [items, setItems] = useState(options ?? dataSource?.[name]);
+  const [items] = useState(options);
   const ref = useFormikContext();
   const { setFieldValue, setFieldTouched, values, touched, errors } = ref;
 

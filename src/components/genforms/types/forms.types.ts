@@ -41,6 +41,11 @@ export type IGForm = {
   setExternalErrors?: SetStateAction<any>;
   sx?: SxProps;
   gridContainerSx?: SxProps;
+  notificationProvider?: any;
+  specificGetItems?: any;
+  Loading?: any;
+  visible?: boolean;
+  setVisible?: (state: boolean) => void;
 };
 export type IConnectionMode =
   | "multiple"

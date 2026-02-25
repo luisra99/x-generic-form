@@ -1,5 +1,5 @@
 {
-  "name": "faster-generic-form",
+  "name": "x-generic-form",
   "version": "1.0.0",
   "type": "module",
   "description": "A generic form component library built with React, Formik and Material UI",
@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/w00zzz/faster-generic-form.git"
+    "url": "https://github.com/w00zzz/x-generic-form.git"
   },
   "keywords": [
     "react",
@@ -17,9 +17,9 @@
     "generic-form"
   ],
   "bugs": {
-    "url": "https://github.com/w00zzz/faster-generic-form/issues"
+    "url": "https://github.com/w00zzz/x-generic-form/issues"
   },
-  "homepage": "https://github.com/w00zzz/faster-generic-form#readme",
+  "homepage": "https://github.com/w00zzz/x-generic-form#readme",
   "main": "./dist/generic-form.cjs.js",
   "module": "./dist/generic-form.es.js",
   "types": "./dist/index.d.ts",

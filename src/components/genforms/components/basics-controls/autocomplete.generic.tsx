@@ -2,7 +2,6 @@ import { Autocomplete, Grid, TextField } from "@mui/material";
 import { useCallback, useEffect, useState } from "react";
 
 import { useFormikContext } from "formik";
-import useFormDataSource from "../../hooks/use-form-data-source";
 
 export const BasicAutocompleteFields = ({
   id,
@@ -23,9 +22,7 @@ export const BasicAutocompleteFields = ({
   editMode,
   persist,
 }: any) => {
-  const [dataSource] = useFormDataSource();
-
-  const [items, setItems] = useState(dataSource?.[name] ?? options ?? []);
+  const [items] = useState(options ?? []);
   const { setFieldValue, setFieldTouched, values, touched, errors } =
     useFormikContext();
 

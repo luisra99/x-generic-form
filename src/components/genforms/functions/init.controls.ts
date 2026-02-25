@@ -14,7 +14,7 @@ export const initializeForm = async (
   idForEdit: any,
   connectionMode: IConnectionMode,
   getByIdFunction?: Function,
-  args?: any,
+  specificGetItems?: any,
 ): Promise<{
   initialFormData: any;
   validationSchema: any;
@@ -45,7 +45,7 @@ export const initializeForm = async (
                 Date.now(),
                 `El control ${name} tiene url y opciones, los datos que mostrará vendrán del servicio correspondiente`,
               );
-            dataSource[name] = await getItems({ name, url });
+            dataSource[name] = await getItems({ name, url }, specificGetItems);
           }
           validationSchema[name] = typeValidationMap[type as never];
           if (validations) {
@@ -66,8 +66,8 @@ export const initializeForm = async (
     const editValues =
       typeof getByIdFunction === "function"
         ? await getByIdFunction(idForEdit)
-        : await getRecordForEdit(idForEdit, endpointPath, args);
-    Object.keys(editValues).map((key: string) => {
+        : await getRecordForEdit(idForEdit, endpointPath);
+    Object.keys(editValues)?.map((key: string) => {
       initialFormData[key] = editValues[key] ?? "";
     });
     editMode = editValues.editMode !== undefined ? editValues.editMode : true;

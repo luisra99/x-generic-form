@@ -9,7 +9,6 @@ import { useCallback, useEffect, useState } from "react";
 
 import { Radios } from "../auxiliar-components/radios-items.auxiliar";
 import { useFormikContext } from "formik";
-import useFormDataSource from "../../hooks/use-form-data-source";
 
 export const BasicRadioFields = ({
   id,
@@ -31,8 +30,8 @@ export const BasicRadioFields = ({
   onChangeCallback,
   persist,
 }: any) => {
-  const [dataSource] = useFormDataSource();
-  const [items, setItems] = useState(dataSource?.[name] ?? options ?? radios);
+  // const [dataSource] = useFormDataSource();
+  const [items] = useState(options ?? radios);
   const ref = useFormikContext();
   const { setFieldValue, setFieldTouched, values, touched, errors } =
     useFormikContext();
